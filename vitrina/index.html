@@ -236,9 +236,6 @@ a.offer:hover{background:#FAFBF6}
   padding:12px;font-size:14px;font-weight:600;min-height:46px;cursor:pointer}
 .gate__btn:hover{background:#275B3A}
 .gate__err{margin:10px 0 0;font-size:12px;color:#A33A1E;line-height:1.45;min-height:0}
-.gate__fine{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.45;
-  border-top:1px solid var(--hair);padding-top:12px}
-.gate__fine b{color:var(--ink)}
 .gate__demo{margin:8px 0 0;font-size:11.5px;color:#7A441F;background:#F8EDE2;border-radius:8px;padding:7px 9px;line-height:1.4}
 .gate__back{margin:10px 0 0;font-size:11.5px}
 .gate__back button{background:none;border:0;color:var(--accent);font-size:11.5px;padding:0;cursor:pointer;text-decoration:underline}
@@ -400,11 +397,6 @@ a.offer:hover{background:#FAFBF6}
       <p class="gate__err" id="gateErr"></p>
       <p class="gate__back" id="gateBack" hidden><button type="button" id="gateRestart">Другая почта</button></p>
     </form>
-    <p class="gate__fine">
-      <b>Права.</b> Анастасия Лесникова и Олеся Альмухаметова видят все сделки.
-      Остальные — все, кроме сделок, где ответственный Настя.<br>
-      Код приходит письмом на рабочую почту и живёт 15 минут.
-    </p>
   </div>
 </div>
 
@@ -490,6 +482,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxPG0iQmaxd-D_GlNYhgig5
 const API_ARGS = {
   api_requestCode: ['email'],
   api_login: ['email', 'code'],
+  api_autologin: ['email'],
   api_session: ['token'], api_logout: ['token'], api_data: ['token'], api_sync: ['token'],
   api_take: ['token', 'cid', 'crop'], api_notes: ['token', 'cid'],
   api_comment: ['token', 'cid', 'text', 'dealId']
@@ -556,6 +549,7 @@ function applyData(d){
   d.deals = decodeDeals(d.deals);
   data = d;
   applyUser(d.me);
+  if (d.me && d.me.email) rememberEmail(d.me.email);
   const sr = document.getElementById('syncRow');
   if (sr){
     if (d.synced){
@@ -575,30 +569,47 @@ function gateError(msg){
   document.getElementById('gateErr').textContent = msg || '';
 }
 
-function openGate(){
+function rememberedEmail(){
+  try { return localStorage.getItem('vitrina.email') || ''; } catch (e){ return ''; }
+}
+function rememberEmail(email){
+  try { if (email) localStorage.setItem('vitrina.email', email); } catch (e){}
+}
+function forgetEmail(){
+  try { localStorage.removeItem('vitrina.email'); } catch (e){}
+}
+
+/* Почта подставляется сразу; текст ошибки — если тихий вход не пустил. */
+function openGate(err, email){
   const g = document.getElementById('gate');
   g.hidden = false;
   document.getElementById('gateStep1').hidden = false;
   document.getElementById('gateStep2').hidden = true;
   document.getElementById('gateBack').hidden = true;
   var gd = document.getElementById('gateDemo'); if (gd) gd.hidden = true;
-  gateError('');
+  gateError(err || '');
   document.getElementById('gateBtn').textContent = 'Получить код';
   document.getElementById('gateBtn').disabled = false;
   pendingEmail = null;
-  document.getElementById('gateEmail').focus();
+  const em = (email == null) ? rememberedEmail() : email;
+  document.getElementById('gateEmail').value = em;
+  document.getElementById('gateCode').value = '';
+  if (em) document.getElementById('gateBtn').focus();
+  else document.getElementById('gateEmail').focus();
 }
 
+/* «Сменить пользователя» — новый человек вводит код: почту устройства забываем. */
 document.getElementById('whoBtn').addEventListener('click', async function(){
   if (token) { try { await srv('api_logout', token); } catch(e){} }
   token = ''; localStorage.removeItem('vitrina.token');
-  document.getElementById('gateEmail').value = '';
-  document.getElementById('gateCode').value = '';
-  openGate();
+  forgetEmail();
+  openGate('', '');
 });
 
 document.getElementById('gateRestart').addEventListener('click', function(){
   pendingEmail = null;
+  forgetEmail();
+  document.getElementById('gateEmail').value = '';
   document.getElementById('gateCode').value = '';
   document.getElementById('gateStep1').hidden = false;
   document.getElementById('gateStep2').hidden = true;
@@ -643,6 +654,7 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
     if (!r || !r.ok){ gateError((r && r.error) || 'Код не подошёл.'); return; }
     token = r.token;
     localStorage.setItem('vitrina.token', token);
+    rememberEmail(pendingEmail);
     if (r.data){ applyData(r.data); return; }   // сервер отдал данные сразу вместе с токеном
     btn.textContent = 'Загружаю витрину…';
     const d = await srv('api_data', token);
@@ -664,15 +676,39 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
 /* ---------------- старт ---------------- */
 renderTape(); renderChips(); renderPrice(); renderOffers(); syncMore();
 
+/* Порядок входа: живой токен → тихий вход по запомненной почте → код. */
 (async function boot(){
   token = localStorage.getItem('vitrina.token') || '';
-  if (!token){ openGate(); return; }
+  if (token){
+    try {
+      const d = await srv('api_data', token);
+      if (d && d.ok){ applyData(d.data); return; }
+    } catch (e) {}
+    token = ''; localStorage.removeItem('vitrina.token');
+  }
+
+  const email = rememberedEmail();
+  if (!email){ openGate(); return; }
+
   try {
-    const d = await srv('api_data', token);
-    if (d && d.ok){ applyData(d.data); return; }
-  } catch (e) {}
-  token = ''; localStorage.removeItem('vitrina.token');
-  openGate();
+    const r = await srv('api_autologin', email);
+    if (r && r.ok && r.token){
+      token = r.token;
+      localStorage.setItem('vitrina.token', token);
+      if (r.data){ applyData(r.data); return; }
+      const d = await srv('api_data', token);
+      if (d && d.ok){ applyData(d.data); return; }
+      token = ''; localStorage.removeItem('vitrina.token');
+      openGate('Сессия не открылась. Войдите по коду.', email);
+      return;
+    }
+    const err = (r && r.error) || 'Доступ закрыт. Войдите по коду.';
+    // Отказ по Битриксу — больше на этом устройстве почту не пробуем; сеть — оставляем.
+    if (err.indexOf('Доступ закрыт') === 0) forgetEmail();
+    openGate(err, email);
+  } catch (e){
+    openGate('Нет связи с сервером. Проверьте интернет и обновите страницу.', email);
+  }
 })();
 
 
