@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Витрина — зерно, фураж, шрот</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F3F5EF; --panel:#FFFFFF; --price-bg:#E8EFE2;
+  --ink:#13271C; --muted:#57675B; --line:#DCE3D5; --hair:#EDF1E8;
+  --accent:#2E6A44; --accent-soft:#E4EEDF;
+  --up:#A85F2C; --down:#3F6B80;
+  --dark:#0E2418; --dark-ink:#EDF2E8; --dark-muted:#9FB3A2;
+  --up-on-dark:#E9A87C; --down-on-dark:#9CC2D4;
+  --display:"Bitter",Georgia,"Times New Roman",serif;
+  --body:"Manrope",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius:14px; --tape-h:44px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:14.5px/1.5 var(--body);overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- шапка ---------- */
+.top{background:var(--dark);color:var(--dark-ink)}
+.bar{max-width:1360px;margin:0 auto;padding:13px 20px 12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:600 21px/1 var(--display);letter-spacing:-.01em;margin:0}
+.brand span{display:block;font:500 11.5px/1.4 var(--body);color:var(--dark-muted);margin-top:4px;letter-spacing:0}
+.meta{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--dark-muted)}
+.demo{border:1px solid rgba(255,255,255,.22);color:#C9D8C6;border-radius:5px;padding:2px 6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.who__b{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;
+  padding:4px 11px 4px 5px;display:flex;align-items:center;gap:9px;color:var(--dark-ink);cursor:pointer}
+.who__b:hover{background:rgba(255,255,255,.15)}
+.who__i{width:24px;height:24px;border-radius:50%;background:#4E8C64;color:#fff;font-size:10.5px;
+  font-weight:700;display:grid;place-items:center;flex:none}
+.who__t{line-height:1.15;text-align:left}
+.who__t b{font-weight:600;font-size:12.5px}
+.who__t small{display:block;color:var(--dark-muted);font-size:10.5px}
+
+.tape{display:block;width:100%;height:var(--tape-h);margin:0;padding:0;border:0;border-radius:0;
+  border-top:1px solid rgba(255,255,255,.09);background:var(--dark);color:var(--dark-ink);
+  overflow:hidden;position:sticky;top:0;z-index:30;cursor:pointer;text-align:left}
+.tape__track{display:flex;width:max-content;animation:marquee 42s linear infinite;will-change:transform}
+.tape__group{display:flex;align-items:center}
+.tick{display:flex;align-items:baseline;gap:8px;padding:0 18px;height:var(--tape-h);
+  border-right:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.tick__n{font-size:12.5px;color:var(--dark-muted)}
+.tick__p{font:600 15px var(--display);color:#F6F8F1;font-variant-numeric:tabular-nums}
+.tick__p i{font:500 10.5px var(--body);color:var(--dark-muted);font-style:normal;margin-left:2px}
+.tick__d{font-size:11.5px;font-variant-numeric:tabular-nums;font-weight:600}
+.tick__d.is-up{color:var(--up-on-dark)}
+.tick__d.is-down{color:var(--down-on-dark)}
+.tick__d.is-flat{color:var(--dark-muted);font-weight:500}
+@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
+.tape.is-paused .tape__track{animation-play-state:paused}
+.tape.is-paused .tick__n{color:#D6E2D2}
+
+/* ---------- доска ---------- */
+.board{max-width:1360px;margin:0 auto;padding:20px 20px 8px;display:grid;
+  grid-template-columns:1.06fr .94fr 1.08fr;gap:18px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.panel--price{background:var(--price-bg);border-color:#D8E2CE}
+.phead{padding:14px 16px 12px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.panel--price .phead{border-color:#D8E2CE}
+.phead h2{margin:0;font:600 19px/1.15 var(--display);letter-spacing:-.015em}
+.phead .sub{margin:0;font-size:12px;color:var(--muted)}
+.phead .count{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.hint{max-width:1360px;margin:0 auto;padding:0 20px;font-size:11.5px;color:var(--muted)}
+.chips{display:none}
+
+/* ---------- объявления ---------- */
+.offers{list-style:none;margin:0;padding:0}
+.offer{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 16px;
+  border-bottom:1px solid var(--hair);text-decoration:none;color:inherit;animation:fade .18s var(--ease)}
+a.offer:hover{background:#FAFBF6}
+.offer:last-child{border-bottom:0}
+.offer__body{display:block;min-width:0}
+.offer__t{display:block;font-size:13.5px;line-height:1.35}
+.offer__p{flex:none;text-align:right;margin-top:1px;font:600 15.5px var(--display);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.offer__p small{display:block;font:500 10.5px var(--body);color:var(--muted);letter-spacing:.01em}
+.offer__m{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-top:3px;
+  font-size:11.5px;color:var(--muted)}
+.offer__m .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);
+  display:inline-block;margin-right:4px;vertical-align:1px}
+.offer__m .fresh{color:var(--accent);font-weight:600;display:inline-flex;align-items:center}
+.offer__m .tagd{font-style:normal;font-size:10px;color:#8A4B23;margin-left:4px;
+  border:1px solid #E7D3BE;border-radius:3px;padding:0 3px;letter-spacing:.02em}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- прайс ---------- */
+.plist{display:flex;flex-direction:column}
+.prow{display:flex;width:100%;align-items:center;gap:12px;justify-content:space-between;
+  background:none;border:0;border-bottom:1px solid #D8E2CE;padding:10px 14px;cursor:pointer;text-align:left}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:rgba(255,255,255,.6)}
+.prow[aria-pressed="true"]{background:var(--ink);color:#EFF4EA;border-color:var(--ink)}
+.prow[aria-pressed="true"]:hover{background:var(--ink)}
+.prow__n{font-size:13px;line-height:1.3}
+.prow__n small{display:block;font-size:11px;color:var(--muted);margin-top:1px;font-weight:500}
+.prow[aria-pressed="true"] .prow__n small{color:var(--dark-muted)}
+.prow__f{text-align:right;white-space:nowrap}
+.prow__f b{display:block;font:600 15.5px var(--display);font-variant-numeric:tabular-nums}
+.prow__f small{display:block;font-size:11px;margin-top:1px;font-weight:600;font-variant-numeric:tabular-nums}
+.prow .is-up{color:var(--up)} .prow .is-down{color:var(--down)} .prow .is-flat{color:var(--muted);font-weight:500}
+.prow[aria-pressed="true"] .is-up{color:var(--up-on-dark)}
+.prow[aria-pressed="true"] .is-down{color:var(--down-on-dark)}
+.prow[aria-pressed="true"] .is-flat{color:var(--dark-muted)}
+.prow__n em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:1px}
+.prow[aria-pressed="true"] .prow__n em{color:#A8BCA6}
+.prow__f b.is-query{font:500 12.5px var(--body);color:var(--muted)}
+.prow[aria-pressed="true"] .prow__f b.is-query{color:#C6D5C4}
+.tick__p.is-query{font:500 12.5px var(--body);color:var(--dark-muted)}
+
+.plist-more{border-top:1px solid #D8E2CE}
+.plist-more summary{list-style:none;cursor:pointer;padding:10px 14px;font-size:11.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between}
+.plist-more summary::-webkit-details-marker{display:none}
+.plist-more summary::after{content:"＋";font-weight:500}
+.plist-more[open] summary::after{content:"−"}
+.plist-more ul{list-style:none;margin:0;padding:0 14px 8px}
+.plist-more li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid rgba(46,106,68,.12);font-size:11.5px}
+.plist-more li span{line-height:1.3}
+.plist-more li small{display:block;color:var(--muted);font-size:10.5px}
+.plist-more li b{white-space:nowrap;font:600 12px var(--display);font-variant-numeric:tabular-nums}
+.plist-more__src{margin:0;padding:2px 14px 10px;font-size:10.5px;color:var(--muted)}
+.note{padding:9px 14px;margin:0;font-size:11.5px;line-height:1.4;color:var(--muted);border-bottom:1px solid #D8E2CE}
+.pstamp{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid #D8E2CE;
+  font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.pstamp b{color:var(--ink);font-weight:600}
+.stale{display:flex;gap:8px;align-items:flex-start;margin:0;padding:9px 14px;background:#F7EBDD;
+  color:#7A441F;font-size:11.5px;line-height:1.4;border-bottom:1px solid #EBD9C4}
+.stale svg{flex:none;margin-top:1px}
+.pmore{display:none}
+
+/* ---------- сделки ---------- */
+.priv{display:flex;gap:8px;align-items:flex-start;padding:10px 16px;font-size:11.5px;line-height:1.45;
+  background:#F4F7ED;border-bottom:1px solid var(--line);color:var(--muted)}
+.priv b{color:var(--ink);font-weight:600}
+.priv--all{background:#E9F1E2;color:#33523F}
+.priv svg{flex:none;margin-top:2px}
+.degtabs{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FAFBF6;flex-wrap:wrap}
+.dtab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 10px;min-height:28px;
+  font-size:11.5px;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dtab b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dtab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#EFF4EA}
+.dtab[aria-pressed="true"] b{color:#fff}
+.degscroll{max-height:min(72vh,760px);overflow:auto;overscroll-behavior:contain}
+.deg{border-bottom:1px solid var(--line)}
+.deg:last-child{border-bottom:0}
+.deg__h{display:flex;align-items:baseline;gap:8px;padding:10px 16px 8px;background:#FAFBF6;
+  border-bottom:1px solid var(--hair);position:sticky;top:0;z-index:2}
+.deg__n{font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.deg__s{font-size:11px;color:var(--muted)}
+.deg__c{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.deal{padding:11px 16px;border-bottom:1px solid var(--hair);animation:fade .16s var(--ease)}
+.deal:last-child{border-bottom:0}
+.deal__top{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.deal__n{font-size:13px;font-weight:600;line-height:1.35;min-width:0}
+.deal__gone{flex:none;font-size:10px;font-weight:700;color:#8A4B23;background:#F8EDE2;
+  border-radius:4px;padding:1px 5px;white-space:nowrap;letter-spacing:.01em}
+.deg--3 .deal__gone{color:#7A441F;background:#F3E4D6}
+.deg--2 .deal__gone{color:#6B5B2E;background:#F5EEDA}
+.deg--1 .deal__gone{color:#245437;background:var(--accent-soft)}
+.deal__m{display:flex;flex-wrap:wrap;gap:2px 9px;margin:4px 0 0;font-size:11.5px;color:var(--muted)}
+.deal__m .sum{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.deal__bot{display:flex;align-items:center;gap:10px;margin-top:7px}
+.deal__who{font-size:11.5px;color:var(--muted)}
+.deal__who b{color:var(--ink);font-weight:600}
+.take{margin-left:auto;border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:8px;
+  font-size:11.5px;font-weight:600;padding:5px 11px;min-height:32px;cursor:pointer;white-space:nowrap}
+.take:hover{background:var(--accent);color:#fff}
+.take[disabled]{border-color:var(--line);color:var(--muted);background:#F5F7F1;cursor:default}
+.deal.is-mine{background:#F7FAF2}
+.deal__bot{flex-wrap:wrap}
+.deal__notes{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:8px;
+  padding:7px 10px;font:600 11.5px var(--body);cursor:pointer;min-height:36px}
+.deal__notes:hover{color:var(--accent);border-color:var(--accent)}
+.deal__panel{margin-top:9px;border-top:1px dashed var(--hair);padding-top:9px}
+.deal__err{margin:7px 0 0;font:500 11.5px/1.45 var(--body);color:#8A2C1C;background:#FBEDE9;
+  border-radius:8px;padding:7px 9px}
+.notes__h{margin:0 0 7px;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.notes__list{list-style:none;margin:0 0 9px;padding:0;display:flex;flex-direction:column;gap:7px;
+  max-height:230px;overflow:auto}
+.note{background:#FBFBF6;border:1px solid var(--hair);border-radius:8px;padding:7px 9px}
+.note__h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:0;font-size:11px;color:var(--muted)}
+.note__h b{color:var(--ink);font-weight:600}
+.note__via{font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  border-radius:5px;padding:1px 5px}
+.note__t{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--ink);white-space:pre-wrap}
+.note__d{margin:4px 0 0;font-size:10px;color:var(--muted)}
+.notes__empty,.notes__wait{margin:0 0 8px;font-size:11.5px;color:var(--muted)}
+.notes__err{margin:0;font-size:11px;color:#8A2C1C}
+.notes__sel{display:block;width:100%;margin:0 0 7px;padding:7px 8px;border:1px solid var(--line);
+  border-radius:8px;background:#fff;font:12px var(--body);color:var(--ink)}
+.notes__text{display:block;width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;
+  font:12px/1.45 var(--body);color:var(--ink);resize:vertical;background:#fff}
+.notes__row{display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap}
+.notes__send{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;
+  padding:7px 11px;font:600 11.5px var(--body);cursor:pointer;min-height:34px}
+.notes__send[disabled]{opacity:.6;cursor:default}
+.synced{margin:0;padding:0 16px 10px;font-size:11px;color:var(--muted)}
+.more{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#fff;border:0;
+  border-top:1px solid var(--hair);padding:10px;font-size:12px;font-weight:600;color:var(--accent);
+  cursor:pointer;min-height:42px;position:sticky;bottom:0;box-shadow:0 -10px 18px rgba(19,39,28,.07)}
+.more:hover{background:#F7F9F2}
+.more small{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.empty{padding:18px 16px;margin:0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.foot{max-width:1360px;margin:0 auto;padding:14px 20px 34px;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 26px;
+  font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- вход ---------- */
+.gate{position:fixed;inset:0;z-index:100;background:rgba(12,32,21,.62);display:flex;align-items:center;
+  justify-content:center;padding:18px;overflow:auto}
+.gate[hidden]{display:none}
+.gate__card{background:#fff;border-radius:18px;padding:26px 24px 22px;max-width:400px;width:100%;
+  box-shadow:0 26px 70px rgba(6,20,12,.4)}
+.gate__brand{font:600 24px/1 var(--display);margin:0 0 6px;letter-spacing:-.02em}
+.gate__lead{margin:0 0 18px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.gate label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.gate input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:15px var(--body);
+  background:#FBFCF8;min-height:46px}
+.gate input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.gate__btn{width:100%;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:10px;
+  padding:12px;font-size:14px;font-weight:600;min-height:46px;cursor:pointer}
+.gate__btn:hover{background:#275B3A}
+.gate__err{margin:10px 0 0;font-size:12px;color:#A33A1E;line-height:1.45;min-height:0}
+.gate__fine{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.45;
+  border-top:1px solid var(--hair);padding-top:12px}
+.gate__fine b{color:var(--ink)}
+.gate__demo{margin:8px 0 0;font-size:11.5px;color:#7A441F;background:#F8EDE2;border-radius:8px;padding:7px 9px;line-height:1.4}
+.gate__back{margin:10px 0 0;font-size:11.5px}
+.gate__back button{background:none;border:0;color:var(--accent);font-size:11.5px;padding:0;cursor:pointer;text-decoration:underline}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);background:var(--ink);
+  color:#EFF4EA;font-size:12.5px;padding:10px 14px;border-radius:10px;opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;z-index:120;max-width:calc(100% - 28px);line-height:1.4}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- телефон ---------- */
+@media (max-width:900px){
+  .bar{padding:11px 14px 10px;align-items:center;gap:10px}
+  .brand{font-size:19px}
+  .brand span{font-size:11px}
+  .meta .demo{display:none}
+  .who__t small{display:none}
+  .board{display:flex;flex-direction:column;gap:12px;padding:12px 12px 4px}
+  .chips{display:flex;gap:8px;overflow-x:auto;width:100%;max-width:100%;box-sizing:border-box;
+    padding:2px 2px 4px;order:-1;
+    position:sticky;top:var(--tape-h);z-index:20;background:var(--ground);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;
+    min-height:52px;min-width:112px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:center}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#EFF4EA}
+  .chip__n{font-size:11.5px;line-height:1.25;color:var(--muted);display:block}
+  .chip[aria-pressed="true"] .chip__n{color:var(--dark-muted)}
+  .chip__p{font:600 14.5px var(--display);font-variant-numeric:tabular-nums;margin-top:2px}
+  .chip__p--q{font:500 11.5px var(--body);color:var(--muted)}
+  .chip__badge{font-size:10px;color:var(--muted);margin-top:2px;display:block}
+  .chip[aria-pressed="true"] .chip__badge{color:#A8BCA6}
+  .panel--price{order:1} .panel--offers{order:2} .panel--deals{order:3}
+  .phead{padding:13px 14px 11px}
+  .phead h2{font-size:17px}
+  .phead .sub{width:100%;order:3;font-size:11.5px}
+  .prow{display:none;padding:12px 14px}
+  .prow.is-active{display:flex}
+  .prow.is-active .prow__n{font-size:14px}
+  .prow.is-active .prow__f b{font-size:18px}
+  .panel--price.is-open .prow{display:flex}
+  .pmore{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;
+    background:none;border:0;border-top:1px solid #D8E2CE;padding:12px 14px;min-height:44px;
+    font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer}
+  .hint{display:none}
+  .foot{padding:8px 14px 28px}
+  .degscroll{max-height:none;overflow:visible}
+  .degtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .degtabs::-webkit-scrollbar{display:none}
+  .dtab{flex:none;min-height:34px}
+  .take{min-height:40px;padding:8px 13px;font-size:12px}
+  .gate__card{padding:22px 18px 18px}
+}
+@media (max-width:400px){
+  .tick{padding:0 14px}
+  .offer__t{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tape__track{animation:none}
+  .tape{overflow-x:auto}
+  .offer,.deal{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <h1 class="brand">Витрина<span>Грейн Фудс · зерно, фураж, шрот</span></h1>
+    <div class="meta">
+            <button class="who__b" id="whoBtn" type="button" title="Сменить пользователя">
+        <span class="who__i" id="whoInit">—</span>
+        <span class="who__t"><b id="whoName">вход</b><small id="whoRole">сделки из CRM</small></span>
+      </button>
+    </div>
+  </div>
+  <button class="tape" id="tape" type="button" aria-pressed="false"
+          aria-label="Цены на основные позиции. Нажмите, чтобы остановить прокрутку">
+    <span class="tape__track" id="tapeTrack"></span>
+  </button>
+</header>
+
+<main class="board">
+
+  <div class="chips" id="chips" role="group" aria-label="Выбор культуры"></div>
+
+  <section class="panel panel--offers" aria-labelledby="offers-h">
+    <div class="phead">
+      <h2 id="offers-h">Объявления</h2>
+      <p class="sub">с площадок · <span id="offersCrop"></span></p>
+      <span class="count" id="offersCount"></span>
+    </div>
+    <ul class="offers" id="offers"></ul>
+    <p class="osum" id="offersSum"></p>
+  </section>
+
+  <section class="panel panel--price" id="pricePanel" aria-labelledby="price-h">
+    <div class="phead">
+      <h2 id="price-h">Прайс-лист</h2>
+      <p class="sub">наш мониторинг</p>
+      <span class="count" id="priceCount"></span>
+    </div>
+    <div class="pstamp" id="priceStamp"></div>
+    <p class="stale" id="priceStale" hidden></p>
+    <div class="plist" id="priceList" role="group" aria-label="Позиции прайс-листа"></div>
+    <button class="pmore" id="priceMore" type="button" aria-expanded="false" aria-controls="priceList"></button>
+    <details class="plist-more">
+      <summary id="priceMoreSum">Другие позиции прайса</summary>
+      <ul id="priceMoreBody"></ul>
+      <p class="plist-more__src">Источник: прайс-лист в Google-таблице.</p>
+    </details>
+  </section>
+
+  <section class="panel panel--deals" aria-labelledby="deals-h">
+    <div class="phead">
+      <h2 id="deals-h">Кому предложить</h2>
+      <p class="sub">из CRM · <span id="dealsCrop"></span></p>
+      <span class="count" id="dealsCount"></span>
+    </div>
+    <div class="priv" id="privRow"></div>
+    <p class="synced" id="syncRow" hidden></p>
+    <div class="degtabs" id="degTabs" role="group" aria-label="Степени вероятности"></div>
+    <div class="degscroll" id="degScroll"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span><b>Прайс</b> — наш прайс-лист: лист «Прайс» в таблице. Цены с места, с НДС.</span>
+  <span><b>Сделки — настоящие из Битрикса</b> (выгрузка 19.11.2026: 13 119 сделок). Товар и регион ищутся во всех полях сделки, в товарных позициях и заметках менеджеров, а не только в «Что используют?»). Один клиент — одна карточка, даже если сделок по товару было несколько.</span>
+  <span><b>Доступ:</b> вход по рабочей почте из Битрикса. Анастасия Лесникова и Олеся Альмухаметова видят все сделки; остальные — всё, кроме сделок Насти.</span>
+  <span><b>Синхрон с Битриксом:</b> «Взять в работу» меняет ответственного во всех сделках клиента и оставляет запись в сделке. Заметка из карточки уходит в таймлайн сделки; последние заметки витрина читает оттуда же. Ночью изменения из Битрикса подтягиваются обратно.</span>
+  <span><b>Правило 30 дней:</b> активного клиента забрать нельзя — клиента держит любое касание за последние 30 дней: звонок, письмо, задача, заметка или сделка.</span>
+  <span><b>Версия 1.1</b> · ноябрь 2026.</span>
+  <span><b>Объявления</b> — с площадки «Рынок АПК», сбор каждое утро 7:00–10:00 МСК. ЗОЛ/Фураж и Авито подключаются отдельно.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="gate" id="gate" hidden>
+  <div class="gate__card">
+    <h2 class="gate__brand">Витрина</h2>
+    <p class="gate__lead">Вход по рабочей почте — той, что указана у вас в Битриксе. Код придёт письмом; если письмо не дойдёт — уведомлением в Битриксе. Доступ только сотрудникам Грейн Фудс.</p>
+    <form id="gateForm" novalidate>
+      <div id="gateStep1">
+        <label for="gateEmail">Рабочая почта</label>
+        <input id="gateEmail" type="email" inputmode="email" autocomplete="username"
+               placeholder="ivanov@grain-foods.ru" spellcheck="false">
+      </div>
+      <div id="gateStep2" hidden>
+        <label for="gateCode">Код из письма</label>
+        <input id="gateCode" type="text" inputmode="numeric" autocomplete="one-time-code"
+               maxlength="6" placeholder="000000" spellcheck="false">
+      </div>
+      <button class="gate__btn" id="gateBtn" type="submit">Получить код</button>
+      <p class="gate__err" id="gateErr"></p>
+      <p class="gate__back" id="gateBack" hidden><button type="button" id="gateRestart">Другая почта</button></p>
+    </form>
+    <p class="gate__fine">
+      <b>Права.</b> Анастасия Лесникова и Олеся Альмухаметова видят все сделки.
+      Остальные — все, кроме сделок, где ответственный Настя.<br>
+      Код приходит письмом на рабочую почту и живёт 15 минут.
+    </p>
+  </div>
+</div>
+
+<script>
+
+/* ===== данные приходят с сервера ===== */
+var data = {"me": null, "updated": "", "price": {"updated": "", "validUntil": "", "cadenceDays": 15, "rows": [], "more": []}, "offers": [], "deals": {}, "hidden": {}, "total": {}};
+
+/* ---------------- базовые утилиты ---------------- */
+const TODAY = new Date().toISOString().slice(0, 10);
+const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const nf = new Intl.NumberFormat('ru-RU');
+const money = n => nf.format(n);
+const FULL_MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const daysAgo = iso => Math.round((Date.parse(TODAY) - Date.parse(iso)) / 86400000);
+function dayLabel(iso){
+  const d = daysAgo(iso);
+  if (d <= 0) return 'сегодня';
+  if (d === 1) return 'вчера';
+  const dt = new Date(iso + 'T12:00:00');
+  return dt.getDate() + ' ' + MON[dt.getMonth()];
+}
+function dateLabel(iso){
+  const dt = new Date(iso + 'T12:00:00');
+  return ('0'+dt.getDate()).slice(-2) + '.' + ('0'+(dt.getMonth()+1)).slice(-2) + '.' + dt.getFullYear();
+}
+function goneLabel(iso){
+  const days = daysAgo(iso);
+  if (days < 31) return 'свежая';
+  const months = Math.round(days / 30.4);
+  if (months < 24) return months + ' мес';
+  const y = Math.floor(months / 12), m = months % 12;
+  return y + ' г' + (m ? ' ' + m + ' мес' : '');
+}
+function sumLabel(v){
+  if (!v) return '';
+  if (v >= 1e6) return (v/1e6).toFixed(1).replace('.',',') + ' млн ₽';
+  if (v >= 1e3) return Math.round(v/1e3) + ' тыс ₽';
+  return money(v) + ' ₽';
+}
+function plural(n, one, few, many){
+  const n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+  return many;
+}
+const dealsWord = n => plural(n, 'сделка', 'сделки', 'сделок');
+const clientsWord = n => plural(n, 'клиент', 'клиента', 'клиентов');
+function deltaOf(row){
+  if (row.prev == null || row.price == null) return null;
+  const diff = row.price - row.prev;
+  if (!diff) return { cls:'is-flat', text:'без изменений' };
+  const pct = Math.abs(diff / row.prev * 100).toFixed(1).replace('.', ',');
+  return { cls: diff > 0 ? 'is-up' : 'is-down',
+           text: (diff > 0 ? '▲ ' : '▼ ') + money(Math.abs(diff)) + ' · ' + pct + '%' };
+}
+
+/* ---------------- состояние экрана ---------------- */
+let current = 'otrubi-gran';
+let degFilter = 0;                 // 0 = все степени
+const shown = {};                  // { 'deg': {1:6,2:6,3:6} }
+const PAGE = 50;
+
+function resetShown(){ shown[current] = {1:6,2:6,3:6}; }
+
+
+/* ===================== доступ и вход ===================== */
+/* Данные приходят с сервера уже отфильтрованными: сделки Насти до браузера
+   не доходят, если у сотрудника нет полного доступа. */
+let token = '';
+let canSeeAll = false;
+let me = null;
+let toastTimer = null;
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('is-on'), 2600);
+}
+
+const API_URL = 'https://script.google.com/macros/s/AKfycbxPG0iQmaxd-D_GlNYhgig5DwSjNg1_QNWT3ljl-BYxWMLqReTOyCcljQJT27UT5X1R/exec';
+const API_ARGS = {
+  api_requestCode: ['email'],
+  api_login: ['email', 'code'],
+  api_session: ['token'], api_logout: ['token'], api_data: ['token'], api_sync: ['token'],
+  api_take: ['token', 'cid', 'crop'], api_notes: ['token', 'cid'],
+  api_comment: ['token', 'cid', 'text', 'dealId']
+};
+let jpSeq = 0;
+function srv(fn){
+  const args = Array.prototype.slice.call(arguments, 1);
+  const names = API_ARGS[fn] || [];
+  const p = new URLSearchParams();
+  p.set('api', fn.replace(/^api_/, ''));
+  names.forEach(function(n, i){
+    if (args[i] !== undefined && args[i] !== null) p.set(n, String(args[i]));
+  });
+  const cb = 'vsrv' + (++jpSeq);
+  p.set('callback', cb);
+  return new Promise(function(resolve, reject){
+    const s = document.createElement('script');
+    let done = false;
+    const timer = setTimeout(function(){ if (!done){ done = true; cleanup(); reject(new Error('нет ответа от сервера')); } }, 25000);
+    function cleanup(){
+      clearTimeout(timer);
+      try { delete window[cb]; } catch(e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+    }
+    window[cb] = function(data){ if (done) return; done = true; cleanup(); resolve(data); };
+    s.onerror = function(){ if (done) return; done = true; cleanup(); reject(new Error('нет связи с сервером')); };
+    s.src = API_URL + '?' + p.toString();
+    document.head.appendChild(s);
+  });
+}
+
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function cardByCid(cid){
+  const arr = data.deals[current] || [];
+  return arr.find(x => String(x.cid) === String(cid)) || null;
+}
+
+function applyUser(u){
+  me = u;
+  canSeeAll = !!u.canSeeAll;
+  const ini = (u.name || '?').split(' ').map(w => w[0]).slice(0,2).join('');
+  document.getElementById('whoInit').textContent = ini;
+  document.getElementById('whoName').textContent = u.name;
+  document.getElementById('whoRole').textContent = canSeeAll ? 'видит все сделки' : 'сделки Насти скрыты';
+  document.getElementById('gate').hidden = true;
+}
+
+function decodeDeals(raw){
+  const out = {};
+  Object.keys(raw || {}).forEach(function(k){
+    out[k] = (raw[k] || []).map(function(a){
+      return { n: a[0], r: a[1], c: a[2], d: a[3], s: a[4], an: a[5],
+               na: !!a[6], anyna: !!a[7], nd: a[8],
+               cid: a[9] || '', aid: a[10] || '' };
+    });
+  });
+  return out;
+}
+
+function applyData(d){
+  d.deals = decodeDeals(d.deals);
+  data = d;
+  applyUser(d.me);
+  const sr = document.getElementById('syncRow');
+  if (sr){
+    if (d.synced){
+      sr.hidden = false;
+      sr.textContent = 'Данные из Битрикса обновлены: ' + d.synced +
+        ' МСК. «Взять в работу» и заметки уходят в Битрикс сразу; ночью подтягиваются изменения из CRM.';
+    } else { sr.hidden = true; }
+  }
+  renderTape(); renderChips(); renderPrice(); renderOffers(); renderDeals(); syncMore();
+}
+
+/* ---------------- экран входа ---------------- */
+let pendingEmail = null;
+let busy = false;
+
+function gateError(msg){
+  document.getElementById('gateErr').textContent = msg || '';
+}
+
+function openGate(){
+  const g = document.getElementById('gate');
+  g.hidden = false;
+  document.getElementById('gateStep1').hidden = false;
+  document.getElementById('gateStep2').hidden = true;
+  document.getElementById('gateBack').hidden = true;
+  var gd = document.getElementById('gateDemo'); if (gd) gd.hidden = true;
+  gateError('');
+  document.getElementById('gateBtn').textContent = 'Получить код';
+  document.getElementById('gateBtn').disabled = false;
+  pendingEmail = null;
+  document.getElementById('gateEmail').focus();
+}
+
+document.getElementById('whoBtn').addEventListener('click', async function(){
+  if (token) { try { await srv('api_logout', token); } catch(e){} }
+  token = ''; localStorage.removeItem('vitrina.token');
+  document.getElementById('gateEmail').value = '';
+  document.getElementById('gateCode').value = '';
+  openGate();
+});
+
+document.getElementById('gateRestart').addEventListener('click', function(){
+  pendingEmail = null;
+  document.getElementById('gateCode').value = '';
+  document.getElementById('gateStep1').hidden = false;
+  document.getElementById('gateStep2').hidden = true;
+  document.getElementById('gateBack').hidden = true;
+  var gd = document.getElementById('gateDemo'); if (gd) gd.hidden = true;
+  gateError('');
+  document.getElementById('gateBtn').textContent = 'Получить код';
+  document.getElementById('gateEmail').focus();
+});
+
+document.getElementById('gateForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if (busy) return;
+  const btn = document.getElementById('gateBtn');
+  gateError('');
+  busy = true;
+  btn.disabled = true;
+
+  try {
+    if (!pendingEmail){
+      const email = document.getElementById('gateEmail').value.trim().toLowerCase();
+      if (!email || email.indexOf('@') < 0){
+        gateError('Введите рабочую почту целиком, как в Битриксе.');
+        return;
+      }
+      btn.textContent = 'Отправляю код…';
+      const r = await srv('api_requestCode', email);
+      if (!r || !r.ok){ gateError((r && r.error) || 'Не получилось отправить код.'); return; }
+      pendingEmail = email;
+      document.getElementById('gateStep1').hidden = true;
+      document.getElementById('gateStep2').hidden = false;
+      document.getElementById('gateBack').hidden = false;
+      btn.textContent = 'Войти';
+      document.getElementById('gateCode').focus();
+      return;
+    }
+
+    const code = document.getElementById('gateCode').value.trim();
+    if (!code){ gateError('Введите код из письма.'); return; }
+    btn.textContent = 'Проверяю…';
+    const r = await srv('api_login', pendingEmail, code);
+    if (!r || !r.ok){ gateError((r && r.error) || 'Код не подошёл.'); return; }
+    token = r.token;
+    localStorage.setItem('vitrina.token', token);
+    btn.textContent = 'Загружаю витрину…';
+    const d = await srv('api_data', token);
+    if (!d || !d.ok){
+      gateError('Сессия не открылась. Попробуйте войти ещё раз.');
+      token = ''; localStorage.removeItem('vitrina.token');
+      return;
+    }
+    applyData(d.data);
+  } catch (err){
+    gateError('Ошибка связи: ' + (err && err.message ? err.message : 'попробуйте ещё раз'));
+  } finally {
+    busy = false;
+    btn.disabled = false;
+    if (document.getElementById('gate').hidden === false && pendingEmail) btn.textContent = 'Войти';
+  }
+});
+
+/* ---------------- старт ---------------- */
+renderTape(); renderChips(); renderPrice(); renderOffers(); syncMore();
+
+(async function boot(){
+  token = localStorage.getItem('vitrina.token') || '';
+  if (!token){ openGate(); return; }
+  try {
+    const d = await srv('api_data', token);
+    if (d && d.ok){ applyData(d.data); return; }
+  } catch (e) {}
+  token = ''; localStorage.removeItem('vitrina.token');
+  openGate();
+})();
+
+
+/* ---------------- лента ---------------- */
+function renderTape(){
+  const items = data.price.rows.map(r => {
+    const d = deltaOf(r);
+    return '<span class="tick"><span class="tick__n">' + r.short + '</span>' +
+      (r.price
+        ? '<span class="tick__p">' + money(r.price) + '<i>₽/т</i></span>'
+        : '<span class="tick__p is-query">по запросу</span>') +
+      (d ? '<span class="tick__d ' + d.cls + '">' + d.text + '</span>' : '') + '</span>';
+  }).join('');
+  const group = '<span class="tape__group">' + items + '</span>';
+  const hiddenGroup = '<span class="tape__group" aria-hidden="true">' + items + '</span>';
+  document.getElementById('tapeTrack').innerHTML = group + hiddenGroup + hiddenGroup + hiddenGroup;
+}
+
+/* ---------------- чипы ---------------- */
+function renderChips(){
+  document.getElementById('chips').innerHTML = data.price.rows.map(r => {
+    const list = data.deals[r.key] || [];
+    const total = list.length;   // сервер уже отфильтровал
+    return '<button class="chip" type="button" data-key="' + r.key + '" aria-pressed="' + (r.key === current) + '">' +
+      '<span class="chip__n">' + r.short + '</span>' +
+      (r.price ? '<span class="chip__p">' + money(r.price) + '</span>'
+               : '<span class="chip__p chip__p--q">по запросу</span>') +
+      '<span class="chip__badge">' + total + ' ' + clientsWord(total) + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+/* ---------------- прайс ---------------- */
+function renderPrice(){
+  const el = document.getElementById('priceList');
+  if (!data.price.rows.length){
+    el.innerHTML = '<p class="empty">Прайс не заполнен: лист «Прайс» в таблице пуст.</p>';
+    document.getElementById('priceStamp').textContent = '';
+    document.getElementById('priceCount').textContent = '';
+    document.getElementById('priceStale').hidden = true;
+    return;
+  }
+  el.innerHTML = data.price.rows.map(r => {
+    const d = deltaOf(r);
+    return '<button class="prow' + (r.key === current ? ' is-active' : '') + '" type="button" ' +
+      'data-key="' + r.key + '" aria-pressed="' + (r.key === current) + '">' +
+        '<span class="prow__n">' + r.name +
+          '<small>' + r.cond + (r.extra ? ' · ' + r.extra : '') + '</small>' +
+          (r.miss ? '<em>' + r.miss + '</em>' : '') +
+        '</span>' +
+        '<span class="prow__f">' +
+          (r.price ? '<b>' + money(r.price) + '</b>' : '<b class="is-query">по запросу</b>') +
+          (d ? '<small class="' + d.cls + '">' + d.text + '</small>' : '') + '</span>' +
+      '</button>';
+  }).join('');
+
+  const upd = new Date(data.price.updated + 'T12:00:00');
+  document.getElementById('priceStamp').innerHTML =
+    'обновлён <b>' + upd.getDate() + ' ' + MON[upd.getMonth()] + '</b>';
+  document.getElementById('priceCount').textContent = data.price.rows.length + ' позиций';
+
+  document.getElementById('priceMoreBody').innerHTML = data.price.more.map(m =>
+    '<li><span>' + m.name + '<small>' + m.cond + '</small></span>' +
+    '<b>' + (m.price ? money(m.price) : 'под запрос') + '</b></li>').join('');
+  document.getElementById('priceMoreSum').textContent = 'Другие позиции прайса — ' + data.price.more.length;
+
+  const note = document.getElementById('priceStale');
+  note.hidden = true;
+  note.innerHTML = '';
+}
+
+/* ---------------- объявления ---------------- */
+function renderOffers(){
+  const rows = data.offers.filter(o => o.crop === current);
+  document.getElementById('offersCount').textContent = rows.length + ' из ' + data.offers.length;
+  const cn = (data.price.rows.find(x => x.key === current) || {}).short || '';
+  document.getElementById('offersCrop').textContent = cn.toLowerCase();
+
+  const priced = rows.filter(o => o.price).map(o => o.price).sort((a, b) => a - b);
+  const sum = document.getElementById('offersSum');
+  if (priced.length > 1){
+    const med = priced[Math.floor(priced.length / 2)];
+    const fresh = rows.filter(o => daysAgo(o.date) === 0).length;
+    sum.hidden = false;
+    sum.textContent = 'медиана ' + money(med) + ' ₽/т · минимум ' + money(priced[0]) + ' · сегодня ' + fresh;
+  } else { sum.hidden = true; }
+
+  const host = document.getElementById('offers');
+  if (!rows.length){
+    host.innerHTML = '<li class="empty">Объявлений по этой позиции нет. Сбор идёт каждое утро, 7:00–10:00 МСК.</li>';
+    return;
+  }
+  host.innerHTML = rows.map(o => {
+    const meta = '<span class="offer__m">' +
+      (daysAgo(o.date) === 0
+        ? '<span class="fresh"><i class="dot"></i>сегодня</span>'
+        : '<span>' + dayLabel(o.date) + '</span>') +
+      '<span>' + o.region + '</span>' +
+      '<span>' + o.src + (o.demo ? '<em class="tagd">демо</em>' : '') + '</span></span>';
+    const inner = '<span class="offer__body"><span class="offer__t">' + o.title + '</span>' + meta + '</span>' +
+      '<span class="offer__p">' + (o.price ? money(o.price) : 'по запросу') +
+        '<small>' + (o.price ? '₽/т' : 'цена') + '</small></span>';
+    return o.url
+      ? '<li><a class="offer" href="' + o.url + '" target="_blank" rel="noopener">' + inner + '</a></li>'
+      : '<li class="offer">' + inner + '</li>';
+  }).join('');
+}
+
+/* ---------------- сделки: три степени ---------------- */
+const TIERS = [
+  { n:1, cls:'deg--1', title:'1 степень', sub:'покупали недавно · до 6 месяцев' },
+  { n:2, cls:'deg--2', title:'2 степень', sub:'покупали год назад · 6–18 месяцев' },
+  { n:3, cls:'deg--3', title:'3 степень', sub:'забытые · больше 18 месяцев без касаний' }
+];
+function tierOf(iso){
+  const d = daysAgo(iso);
+  return d <= 183 ? 1 : d <= 548 ? 2 : 3;
+}
+
+/* делит клиентов на степени; для менеджеров выкидывает карточки Насти */
+function splitDeals(){
+  const all = data.deals[current] || [];
+  const visible = all.slice();
+  const hid = (data.hidden && data.hidden[current]) || { count:0, deals:0 };
+  const hidden = { count: hid.count || 0, deals: hid.deals || 0 };
+  /* внутри степени — сначала самые заброшенные (дольше нет касаний) */
+  const byTier = {1:[],2:[],3:[]};
+  visible.slice().sort((a,b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0)
+         .forEach(x => byTier[tierOf(x.d)].push(x));
+  return { byTier, hidden, total: visible.length,
+           deals: visible.reduce((s,x) => s + x.c, 0) };
+}
+
+function dealCard(x, tier){
+  const key = current + '|' + x.n + '|' + x.d;
+  const mine = x.aid && me && String(x.aid) === String(me.id);
+  const bits = [];
+  if (x.r) bits.push('<span>' + x.r + '</span>');
+  bits.push('<span>' + x.c + ' ' + dealsWord(x.c) + '</span>');
+  bits.push('<span>последняя ' + dateLabel(x.d) + '</span>');
+  const s = sumLabel(x.s);
+  if (s) bits.push('<span class="sum">' + s + '</span>');
+  return '<li class="deal' + (mine ? ' is-mine' : '') + '" data-cid="' + esc(x.cid) + '">' +
+    '<div class="deal__top"><span class="deal__n">' + esc(x.n) + '</span>' +
+      '<span class="deal__gone">' + (daysAgo(x.d) <= 14 ? 'сделка на этой неделе' : goneLabel(x.d) + ' без касаний') + '</span></div>' +
+    '<p class="deal__m">' + bits.join('') + '</p>' +
+    '<div class="deal__bot"><span class="deal__who">' +
+      (x.an ? 'ответственный: <b>' + esc(x.an) + '</b>' : 'ответственный не указан') +
+      (mine ? ' · <b>это вы</b>' : '') +
+      (x.na ? ' · сделки Насти' : '') + '</span>' +
+      '<button class="deal__notes" type="button" data-notes="1">Заметки</button>' +
+      '<button class="take" type="button" data-key="' + esc(key) + '"' + (mine ? ' disabled' : '') + '>' +
+      (mine ? 'ваш клиент' : 'Взять в работу') + '</button></div>' +
+    '<div class="deal__panel" hidden></div>' +
+  '</li>';
+}
+
+function renderDeals(){
+  if (!me) return;
+  const cn = (data.price.rows.find(x => x.key === current) || {}).short || '';
+  document.getElementById('dealsCrop').textContent = cn.toLowerCase();
+
+  const { byTier, hidden, total, deals } = splitDeals();
+
+  document.getElementById('dealsCount').textContent =
+    total + ' ' + clientsWord(total) + ' · ' + money(deals) + ' ' + dealsWord(deals);
+
+  /* строка про доступ */
+  const priv = document.getElementById('privRow');
+  if (canSeeAll){
+    priv.className = 'priv priv--all';
+    priv.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<path d="M8 5.2v2.6M8 10.6v.2" stroke="#2E6A44" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="8" r="6.4" stroke="#2E6A44" stroke-width="1.3"/></svg>' +
+      '<span><b>Полный доступ.</b> Видны все сделки, включая карточки Анастасии Лесниковой.</span>';
+  } else if (hidden.count){
+    priv.className = 'priv';
+    priv.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<rect x="3" y="7" width="10" height="7" rx="1.6" stroke="#57675B" stroke-width="1.3"/>' +
+      '<path d="M5.4 7V5.4a2.6 2.6 0 0 1 5.2 0V7" stroke="#57675B" stroke-width="1.3"/></svg>' +
+      '<span>Скрыто <b>' + hidden.count + ' ' + plural(hidden.count,'карточка','карточки','карточек') +
+      '</b> (' + money(hidden.deals) + ' ' + dealsWord(hidden.deals) + ') — это сделки Насти. Показано ' + total + '.</span>';
+  } else {
+    priv.className = 'priv';
+    priv.innerHTML = '<span>Все сделки по позиции видны: сделок Насти здесь нет.</span>';
+  }
+
+  /* вкладки степеней */
+  const tabs = document.getElementById('degTabs');
+  const tabDefs = [{n:0, title:'Все', count: total}].concat(
+    TIERS.map(t => ({n:t.n, title:t.n + ' ст.', count: byTier[t.n].length})));
+  tabs.innerHTML = tabDefs.map(t =>
+    '<button class="dtab" type="button" data-deg="' + t.n + '" aria-pressed="' + (degFilter === t.n) + '">' +
+      t.title + ' <b>' + t.count + '</b></button>').join('');
+
+  /* группы */
+  const host = document.getElementById('degScroll');
+  const st = shown[current] || (shown[current] = {1:6,2:6,3:6});
+  const out = [];
+  let any = false;
+  TIERS.forEach(t => {
+    if (degFilter && degFilter !== t.n) return;
+    const list = byTier[t.n];
+    if (!list.length) return;
+    any = true;
+    const limit = st[t.n] || 6;
+    const slice = list.slice(0, limit);
+    out.push('<section class="deg ' + t.cls + '">' +
+      '<div class="deg__h"><span class="deg__n">' + t.title + '</span>' +
+        '<span class="deg__s">' + t.sub + '</span>' +
+        '<span class="deg__c">' + list.length + '</span></div>' +
+      '<ul class="deals" style="list-style:none;margin:0;padding:0">' +
+        slice.map(x => dealCard(x, t.n)).join('') + '</ul>' +
+      (limit < list.length
+        ? '<button class="more" type="button" data-more="' + t.n + '">' +
+          (slice.length <= 6 ? 'Показать все ' + list.length
+                             : 'Показать ещё ' + PAGE) +
+          ' <small>· показано ' + slice.length + ' из ' + list.length + '</small></button>'
+        : (list.length > 6
+            ? '<p class="more" style="border-top:1px solid var(--hair);cursor:default;color:var(--muted)">' +
+              'Показаны все ' + list.length + '</p>' : '')) +
+    '</section>');
+  });
+  host.innerHTML = any ? out.join('') : '<p class="empty">По этой позиции подходящих клиентов нет.</p>';
+}
+
+/* ---------------- переключение ---------------- */
+function select(key){
+  if (key === current) return;
+  current = key;
+  degFilter = 0;
+  resetShown();
+  renderChips(); renderPrice(); renderOffers(); renderDeals();
+  document.getElementById('pricePanel').classList.remove('is-open');
+  syncMore();
+  const chip = document.querySelector('.chip[data-key="' + key + '"]');
+  if (chip){ document.getElementById('chips').scrollLeft = chip.offsetLeft - 12; }
+}
+function syncMore(){
+  const btn = document.getElementById('priceMore');
+  const open = document.getElementById('pricePanel').classList.contains('is-open');
+  btn.setAttribute('aria-expanded', open);
+  btn.innerHTML = '<span>' + (open ? 'Свернуть' : 'Показать все ' + data.price.rows.length + ' позиций') + '</span>' +
+                  '<span aria-hidden="true">' + (open ? '↑' : '↓') + '</span>';
+}
+
+/* ---------------- «взять в работу» и заметки: записи в Битрикс ---------------- */
+
+function showErr(li, text){
+  let p = li.querySelector('.deal__err');
+  if (!p){
+    p = document.createElement('p');
+    p.className = 'deal__err';
+    const bot = li.querySelector('.deal__bot');
+    if (bot) bot.after(p); else li.appendChild(p);
+  }
+  p.textContent = text;
+}
+
+async function doTake(btn){
+  const li = btn.closest('.deal');
+  if (!li) return;
+  const cid = li.dataset.cid;
+  if (!cid){
+    showErr(li, 'У карточки нет привязки к клиенту в Битриксе. Обновите страницу.');
+    return;
+  }
+  const was = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Забираю…';
+  try {
+    const r = await srv('api_take', token, cid, current);
+    if (!r || !r.ok){
+      btn.disabled = false; btn.textContent = was;
+      showErr(li, (r && r.error) || 'Не получилось забрать. Попробуйте ещё раз.');
+      return;
+    }
+    const card = cardByCid(cid);
+    if (card){ card.an = r.who; card.aid = r.uid; }
+    const err = li.querySelector('.deal__err'); if (err) err.remove();
+    toast(r.message || 'Готово');
+    renderDeals();
+  } catch (err){
+    btn.disabled = false; btn.textContent = was;
+    showErr(li, 'Связь с сервером пропала — в Битриксе ничего не изменилось. Попробуйте ещё раз.');
+  }
+}
+
+function noteItem(n){
+  return '<li class="note"><p class="note__h"><b>' + esc(n.author) + '</b>' +
+    '<span>' + (n.date ? dateLabel(n.date) : '') + (n.at ? ', ' + esc(n.at) : '') + '</span>' +
+    (n.via ? '<span class="note__via">из Витрины</span>' : '') + '</p>' +
+    '<p class="note__t">' + esc(n.text) + '</p>' +
+    '<p class="note__d">сделка №' + esc(n.dealId) + (n.deal ? ' · ' + esc(n.deal) : '') + '</p></li>';
+}
+
+function notesHtml(r){
+  const notes = r.notes || [];
+  const deals = r.deals || [];
+  const list = notes.length
+    ? notes.map(noteItem).join('')
+    : '<li class="notes__empty">Заметок в Битриксе пока нет — эта будет первой.</li>';
+  const sel = deals.length > 1
+    ? '<select class="notes__sel" data-deal>' + deals.map((d, i) =>
+        '<option value="' + esc(d.id) + '"' + (i === 0 ? ' selected' : '') + '>' +
+        '№' + esc(d.id) + ' · ' + esc(d.title || 'без названия') +
+        (d.date ? ' · ' + dateLabel(d.date) : '') + '</option>').join('') + '</select>'
+    : '';
+  const head = deals.length
+    ? (deals.length > 1 ? 'сделок у клиента: ' + deals.length : 'сделка №' + esc(deals[0].id))
+    : 'сделок нет';
+  return '<div class="notes">' +
+    '<p class="notes__h">Заметки в Битриксе · ' + head + '</p>' +
+    '<ul class="notes__list">' + list + '</ul>' + sel +
+    '<textarea class="notes__text" data-text rows="2" maxlength="1500" ' +
+      'placeholder="Написать заметку — она появится в сделке в Битриксе"></textarea>' +
+    '<div class="notes__row"><button class="notes__send" type="button" data-send>Добавить в Битрикс</button>' +
+      '<span class="notes__err" data-nerr></span></div>' +
+  '</div>';
+}
+
+async function toggleNotes(btn){
+  const li = btn.closest('.deal');
+  const panel = li.querySelector('.deal__panel');
+  if (!panel) return;
+  if (!panel.hidden && panel.dataset.loaded){
+    panel.hidden = true; btn.textContent = 'Заметки'; return;
+  }
+  panel.hidden = false; panel.dataset.loaded = '';
+  btn.textContent = 'Скрыть';
+  panel.innerHTML = '<p class="notes__wait">Читаю заметки из Битрикса…</p>';
+  try {
+    const r = await srv('api_notes', token, li.dataset.cid);
+    if (!r || !r.ok){
+      panel.innerHTML = '<p class="notes__err">' + esc((r && r.error) || 'Не удалось прочитать заметки.') + '</p>';
+      return;
+    }
+    panel.innerHTML = notesHtml(r);
+    panel.dataset.loaded = '1';
+  } catch (err){
+    panel.innerHTML = '<p class="notes__err">Не удалось прочитать заметки — связь с сервером пропала.</p>';
+  }
+}
+
+async function sendComment(btn){
+  const li = btn.closest('.deal');
+  const box = li.querySelector('.notes');
+  if (!box) return;
+  const ta = box.querySelector('[data-text]');
+  const sel = box.querySelector('[data-deal]');
+  const errEl = box.querySelector('[data-nerr]');
+  const text = (ta.value || '').trim();
+  if (text.length < 2){ errEl.textContent = 'Напишите текст заметки.'; return; }
+  const was = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Пишу…'; errEl.textContent = '';
+  try {
+    const r = await srv('api_comment', token, li.dataset.cid, text, sel ? sel.value : '');
+    if (!r || !r.ok){
+      errEl.textContent = (r && r.error) || 'Не получилось записать заметку.';
+      btn.disabled = false; btn.textContent = was;
+      return;
+    }
+    ta.value = '';
+    const ul = box.querySelector('.notes__list');
+    const empty = ul.querySelector('.notes__empty'); if (empty) empty.remove();
+    ul.insertAdjacentHTML('afterbegin', noteItem(r.note));
+    btn.disabled = false; btn.textContent = was;
+    toast('Заметка добавлена в сделку №' + r.note.dealId + ' в Битриксе.');
+  } catch (err){
+    errEl.textContent = 'Связь с сервером пропала — заметка не записана.';
+    btn.disabled = false; btn.textContent = was;
+  }
+}
+
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip){ select(chip.dataset.key); return; }
+  const prow = e.target.closest('.prow');
+  if (prow){ select(prow.dataset.key); return; }
+  const tab = e.target.closest('.dtab');
+  if (tab){ degFilter = Number(tab.dataset.deg); renderDeals(); return; }
+  const more = e.target.closest('[data-more]');
+  if (more){
+    const n = Number(more.dataset.more);
+    const st = shown[current] || (shown[current] = {1:6,2:6,3:6});
+    st[n] = (st[n] || 6) + PAGE;
+    renderDeals();
+    return;
+  }
+  const take = e.target.closest('.take');
+  if (take && !take.disabled){ doTake(take); return; }
+  const nb = e.target.closest('[data-notes]');
+  if (nb){ toggleNotes(nb); return; }
+  const snd = e.target.closest('[data-send]');
+  if (snd){ sendComment(snd); return; }
+});
+
+document.getElementById('priceMore').addEventListener('click', () => {
+  document.getElementById('pricePanel').classList.toggle('is-open');
+  syncMore();
+});
+
+const tape = document.getElementById('tape');
+if (/[?&]still\b/.test(location.search)) tape.classList.add('is-paused');
+tape.addEventListener('click', () => {
+  const paused = tape.classList.toggle('is-paused');
+  tape.setAttribute('aria-pressed', paused);
+});
+
+</script>
+</body>
+</html>
