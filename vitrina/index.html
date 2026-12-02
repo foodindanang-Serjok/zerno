@@ -291,6 +291,10 @@ a.offer:hover{background:#FAFBF6}
   .take{min-height:40px;padding:8px 13px;font-size:12px}
   .gate__card{padding:22px 18px 18px}
 }
+@media (max-width:720px){
+  /* Телефон: сразу после прайса — «Кому предложить», объявления — в самом низу. */
+  .panel--price{order:1} .panel--deals{order:2} .panel--offers{order:3}
+}
 @media (max-width:400px){
   .tick{padding:0 14px}
   .offer__t{font-size:13px}
@@ -639,6 +643,7 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
     if (!r || !r.ok){ gateError((r && r.error) || 'Код не подошёл.'); return; }
     token = r.token;
     localStorage.setItem('vitrina.token', token);
+    if (r.data){ applyData(r.data); return; }   // сервер отдал данные сразу вместе с токеном
     btn.textContent = 'Загружаю витрину…';
     const d = await srv('api_data', token);
     if (!d || !d.ok){
