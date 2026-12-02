@@ -600,6 +600,15 @@ function rememberEmail(email){
 function forgetEmail(){
   try { localStorage.removeItem('vitrina.email'); } catch (e){}
 }
+function savedToken(){
+  try { return localStorage.getItem('vitrina.token') || ''; } catch (e){ return ''; }
+}
+function saveToken(t){
+  try { if (t) localStorage.setItem('vitrina.token', t); } catch (e){}
+}
+function forgetToken(){
+  try { localStorage.removeItem('vitrina.token'); } catch (e){}
+}
 
 /* Почта подставляется сразу; текст ошибки — если тихий вход не пустил. */
 function openGate(err, email){
@@ -638,7 +647,7 @@ document.getElementById('umCancel').addEventListener('click', function(){ closeU
 document.getElementById('umSwitch').addEventListener('click', async function(){
   closeUserMenu();
   if (token) { try { await srv('api_logout', token); } catch(e){} }
-  token = ''; localStorage.removeItem('vitrina.token');
+  token = ''; forgetToken();
   forgetEmail();
   me = null;
   document.getElementById('whoInit').textContent = '—';
@@ -700,7 +709,7 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
     const r = await srv('api_login', pendingEmail, code);
     if (!r || !r.ok){ gateError((r && r.error) || 'Код не подошёл.'); return; }
     token = r.token;
-    localStorage.setItem('vitrina.token', token);
+    saveToken(token);
     rememberEmail(pendingEmail);
     if (r.data){ applyData(r.data); return; }   // сервер отдал данные сразу вместе с токеном
     btn.textContent = 'Загружаю витрину…';
@@ -708,7 +717,7 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
     if (d.ok){ applyData(d.data); return; }
     if (d.denied){
       gateError('Сессия не открылась. Войдите по коду ещё раз.');
-      token = ''; localStorage.removeItem('vitrina.token');
+      token = ''; forgetToken();
       return;
     }
     gateError('Нет связи с сервером. Вход сохранён — обновите страницу, код заново не нужен.');
@@ -756,12 +765,12 @@ async function pullAutologin(email){
 }
 
 (async function boot(){
-  token = localStorage.getItem('vitrina.token') || '';
+  token = savedToken();
   if (token){
     const r = await pullData(token, 3);
     if (r.ok){ applyData(r.data); return; }
     if (r.denied){
-      token = ''; localStorage.removeItem('vitrina.token');
+      token = ''; forgetToken();
     } else {
       // Входа не лишаем: токен и почта остаются, человеку — «обновите страницу».
       openGate('Нет связи с сервером. Проверьте интернет и обновите страницу — вход сохранён.', rememberedEmail());
@@ -779,12 +788,12 @@ async function pullAutologin(email){
   }
   if (r.ok && r.token){
     token = r.token;
-    localStorage.setItem('vitrina.token', token);
+    saveToken(token);
     rememberEmail(email);
     if (r.data){ applyData(r.data); return; }
     const d = await pullData(token, 3);
     if (d.ok){ applyData(d.data); return; }
-    if (d.denied){ token = ''; localStorage.removeItem('vitrina.token'); }
+    if (d.denied){ token = ''; forgetToken(); }
     openGate('Нет связи с сервером. Проверьте интернет и обновите страницу — вход сохранён.', email);
     return;
   }
