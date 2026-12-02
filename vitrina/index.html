@@ -46,6 +46,19 @@ a{color:var(--accent)}
 .who__t b{font-weight:600;font-size:12.5px}
 .who__t small{display:block;color:var(--dark-muted);font-size:10.5px}
 
+/* Меню профиля: случайный тап по имени не выкидывает — только явный выбор. */
+.usrmenu{position:fixed;top:58px;right:12px;z-index:140;width:min(300px,calc(100% - 24px));
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;
+  box-shadow:0 16px 40px rgba(19,39,28,.18)}
+.usrmenu__who{margin:0 0 11px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.usrmenu__who b{display:block;color:var(--ink);font-size:14px;margin-top:2px}
+.usrmenu__who small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;word-break:break-all}
+.usrmenu button{width:100%;border-radius:10px;min-height:44px;cursor:pointer;font-size:13.5px;font-weight:600}
+.usrmenu__sw{border:1px solid var(--line);background:var(--accent-soft);color:var(--accent)}
+.usrmenu__sw:hover{background:#D7E6D0}
+.usrmenu__no{margin-top:7px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.usrmenu__no:hover{background:#F5F7F2}
+
 .tape{display:block;width:100%;height:var(--tape-h);margin:0;padding:0;border:0;border-radius:0;
   border-top:1px solid rgba(255,255,255,.09);background:var(--dark);color:var(--dark-ink);
   overflow:hidden;position:sticky;top:0;z-index:30;cursor:pointer;text-align:left}
@@ -309,7 +322,7 @@ a.offer:hover{background:#FAFBF6}
   <div class="bar">
     <h1 class="brand">Витрина<span>Грейн Фудс · зерно, фураж, шрот</span></h1>
     <div class="meta">
-            <button class="who__b" id="whoBtn" type="button" title="Сменить пользователя">
+            <button class="who__b" id="whoBtn" type="button" title="Профиль">
         <span class="who__i" id="whoInit">—</span>
         <span class="who__t"><b id="whoName">вход</b><small id="whoRole">сделки из CRM</small></span>
       </button>
@@ -320,6 +333,12 @@ a.offer:hover{background:#FAFBF6}
     <span class="tape__track" id="tapeTrack"></span>
   </button>
 </header>
+
+<div class="usrmenu" id="userMenu" hidden role="dialog" aria-label="Профиль">
+  <p class="usrmenu__who">Вы вошли как<b id="umName">—</b><small id="umEmail"></small></p>
+  <button class="usrmenu__sw" id="umSwitch" type="button">Сменить пользователя</button>
+  <button class="usrmenu__no" id="umCancel" type="button">Отмена</button>
+</div>
 
 <main class="board">
 
@@ -372,7 +391,7 @@ a.offer:hover{background:#FAFBF6}
   <span><b>Доступ:</b> вход по рабочей почте из Битрикса. Анастасия Лесникова и Олеся Альмухаметова видят все сделки; остальные — всё, кроме сделок Насти.</span>
   <span><b>Синхрон с Битриксом:</b> «Взять в работу» меняет ответственного во всех сделках клиента и оставляет запись в сделке. Заметка из карточки уходит в таймлайн сделки; последние заметки витрина читает оттуда же. Ночью изменения из Битрикса подтягиваются обратно.</span>
   <span><b>Правило 30 дней:</b> активного клиента забрать нельзя — клиента держит любое касание за последние 30 дней: звонок, письмо, задача, заметка или сделка.</span>
-  <span><b>Версия 1.1</b> · ноябрь 2026.</span>
+  <span><b>Версия 1.5.2</b> · декабрь 2026.</span>
   <span><b>Объявления</b> — с площадки «Рынок АПК», сбор каждое утро 7:00–10:00 МСК. ЗОЛ/Фураж и Авито подключаются отдельно.</span>
 </footer>
 
@@ -530,6 +549,9 @@ function applyUser(u){
   document.getElementById('whoInit').textContent = ini;
   document.getElementById('whoName').textContent = u.name;
   document.getElementById('whoRole').textContent = canSeeAll ? 'видит все сделки' : 'сделки Насти скрыты';
+  const umN = document.getElementById('umName'), umE = document.getElementById('umEmail');
+  if (umN) umN.textContent = u.name || '—';
+  if (umE) umE.textContent = u.email || '';
   document.getElementById('gate').hidden = true;
 }
 
@@ -598,13 +620,38 @@ function openGate(err, email){
   else document.getElementById('gateEmail').focus();
 }
 
-/* «Сменить пользователя» — новый человек вводит код: почту устройства забываем. */
-document.getElementById('whoBtn').addEventListener('click', async function(){
+/* Имя в шапке — это профиль, а не выход. Случайный тап ничего не сбрасывает:
+   сначала небольшое меню, и только явное «Сменить пользователя» выводит. */
+const userMenuEl = document.getElementById('userMenu');
+function closeUserMenu(){ if (userMenuEl) userMenuEl.hidden = true; }
+function openUserMenu(){
+  if (!userMenuEl) return;
+  document.getElementById('umName').textContent = (me && me.name) || 'вы';
+  document.getElementById('umEmail').textContent = (me && me.email) || rememberedEmail() || '';
+  userMenuEl.hidden = false;
+}
+document.getElementById('whoBtn').addEventListener('click', function(e){
+  e.stopPropagation();
+  if (userMenuEl.hidden) openUserMenu(); else closeUserMenu();
+});
+document.getElementById('umCancel').addEventListener('click', function(){ closeUserMenu(); });
+document.getElementById('umSwitch').addEventListener('click', async function(){
+  closeUserMenu();
   if (token) { try { await srv('api_logout', token); } catch(e){} }
   token = ''; localStorage.removeItem('vitrina.token');
   forgetEmail();
+  me = null;
+  document.getElementById('whoInit').textContent = '—';
+  document.getElementById('whoName').textContent = 'вход';
+  document.getElementById('whoRole').textContent = 'сделки из CRM';
   openGate('', '');
 });
+document.addEventListener('click', function(e){
+  if (!userMenuEl || userMenuEl.hidden) return;
+  if (userMenuEl.contains(e.target) || document.getElementById('whoBtn').contains(e.target)) return;
+  closeUserMenu();
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeUserMenu(); });
 
 document.getElementById('gateRestart').addEventListener('click', function(){
   pendingEmail = null;
@@ -657,15 +704,16 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
     rememberEmail(pendingEmail);
     if (r.data){ applyData(r.data); return; }   // сервер отдал данные сразу вместе с токеном
     btn.textContent = 'Загружаю витрину…';
-    const d = await srv('api_data', token);
-    if (!d || !d.ok){
-      gateError('Сессия не открылась. Попробуйте войти ещё раз.');
+    const d = await pullData(token, 2);
+    if (d.ok){ applyData(d.data); return; }
+    if (d.denied){
+      gateError('Сессия не открылась. Войдите по коду ещё раз.');
       token = ''; localStorage.removeItem('vitrina.token');
       return;
     }
-    applyData(d.data);
+    gateError('Нет связи с сервером. Вход сохранён — обновите страницу, код заново не нужен.');
   } catch (err){
-    gateError('Ошибка связи: ' + (err && err.message ? err.message : 'попробуйте ещё раз'));
+    gateError('Ошибка связи: ' + (err && err.message ? err.message : 'попробуйте ещё раз') + (token ? ' Вход сохранён.' : ''));
   } finally {
     busy = false;
     btn.disabled = false;
@@ -678,39 +726,72 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
 /* ---------------- старт ---------------- */
 renderTape(); renderChips(); renderPrice(); renderOffers(); syncMore();
 
-/* Порядок входа: живой токен → тихий вход по запомненной почте → код. */
+/* Порядок входа: живой токен → тихий вход по запомненной почте → код.
+   ВАЖНО: сетевой сбой — не повод стирать вход. Токен забываем только когда
+   сервер явно ответил, что сессии нет ({ok:false, error:'SESSION'}). */
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* api_data с повторами: сеть/таймаут → ждём и пробуем ещё раз.
+   Возвращает {ok, data} | {denied:true} | {offline:true}. */
+async function pullData(tok, tries){
+  const n = tries || 3;
+  for (let i = 0; i < n; i++){
+    if (i) await sleep(1200 * i);
+    try {
+      const d = await srv('api_data', tok);
+      if (d && d.ok) return { ok: true, data: d.data };
+      if (d && d.ok === false && d.error === 'SESSION') return { denied: true };
+      return { denied: false, offline: true };   // иной ответ сервера — не сбрасываем вход
+    } catch (e) { /* сеть/таймаут JSONP — повторяем */ }
+  }
+  return { offline: true };
+}
+
+async function pullAutologin(email){
+  for (let i = 0; i < 3; i++){
+    if (i) await sleep(1500 * i);
+    try { return await srv('api_autologin', email); } catch (e) { /* повтор */ }
+  }
+  return null;
+}
+
 (async function boot(){
   token = localStorage.getItem('vitrina.token') || '';
   if (token){
-    try {
-      const d = await srv('api_data', token);
-      if (d && d.ok){ applyData(d.data); return; }
-    } catch (e) {}
-    token = ''; localStorage.removeItem('vitrina.token');
+    const r = await pullData(token, 3);
+    if (r.ok){ applyData(r.data); return; }
+    if (r.denied){
+      token = ''; localStorage.removeItem('vitrina.token');
+    } else {
+      // Входа не лишаем: токен и почта остаются, человеку — «обновите страницу».
+      openGate('Нет связи с сервером. Проверьте интернет и обновите страницу — вход сохранён.', rememberedEmail());
+      return;
+    }
   }
 
   const email = rememberedEmail();
   if (!email){ openGate(); return; }
 
-  try {
-    const r = await srv('api_autologin', email);
-    if (r && r.ok && r.token){
-      token = r.token;
-      localStorage.setItem('vitrina.token', token);
-      if (r.data){ applyData(r.data); return; }
-      const d = await srv('api_data', token);
-      if (d && d.ok){ applyData(d.data); return; }
-      token = ''; localStorage.removeItem('vitrina.token');
-      openGate('Сессия не открылась. Войдите по коду.', email);
-      return;
-    }
-    const err = (r && r.error) || 'Доступ закрыт. Войдите по коду.';
-    // Отказ по Битриксу — больше на этом устройстве почту не пробуем; сеть — оставляем.
-    if (err.indexOf('Доступ закрыт') === 0) forgetEmail();
-    openGate(err, email);
-  } catch (e){
+  const r = await pullAutologin(email);
+  if (!r){
     openGate('Нет связи с сервером. Проверьте интернет и обновите страницу.', email);
+    return;
   }
+  if (r.ok && r.token){
+    token = r.token;
+    localStorage.setItem('vitrina.token', token);
+    rememberEmail(email);
+    if (r.data){ applyData(r.data); return; }
+    const d = await pullData(token, 3);
+    if (d.ok){ applyData(d.data); return; }
+    if (d.denied){ token = ''; localStorage.removeItem('vitrina.token'); }
+    openGate('Нет связи с сервером. Проверьте интернет и обновите страницу — вход сохранён.', email);
+    return;
+  }
+  const err = (r && r.error) || 'Доступ закрыт. Войдите по коду.';
+  // Отказ по Битриксу — больше на этом устройстве почту не пробуем; сетевой сбой — оставляем.
+  if (err.indexOf('Доступ закрыт') === 0) forgetEmail();
+  openGate(err, email);
 })();
 
 
