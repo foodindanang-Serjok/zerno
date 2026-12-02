@@ -669,7 +669,9 @@ document.getElementById('gateForm').addEventListener('submit', async function(e)
   } finally {
     busy = false;
     btn.disabled = false;
-    if (document.getElementById('gate').hidden === false && pendingEmail) btn.textContent = 'Войти';
+    if (document.getElementById('gate').hidden === false){
+      btn.textContent = pendingEmail ? 'Войти' : 'Получить код';
+    }
   }
 });
 
