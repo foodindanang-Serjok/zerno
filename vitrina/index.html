@@ -1231,7 +1231,7 @@ function contactsHtml(r){
         (typeLabel(e.type) ? '<i class="ct__tag">' + typeLabel(e.type) + '</i>' : '') + '</a>';
     }).join('');
     const tels = (c.phones || []).map(function(p){
-      return '<a class="ct__a ct__tel" href="' + esc(p.tel) + '" title="Позвонить">' + esc(p.value) + '</a>';
+      return '<a class="ct__a ct__tel" href="tel:' + esc(p.tel) + '" title="Позвонить">' + esc(p.value) + '</a>';
     }).join('');
     return '<li class="ct__item">' +
       '<p class="ct__name">' + esc(c.name) +
