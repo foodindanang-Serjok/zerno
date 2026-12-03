@@ -221,6 +221,62 @@ a.offer:hover{background:#FAFBF6}
 .notes__send{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:8px;
   padding:7px 11px;font:600 11.5px var(--body);cursor:pointer;min-height:34px}
 .notes__send[disabled]{opacity:.6;cursor:default}
+
+/* ---------- контакты клиента ---------- */
+.ct{margin:0 0 12px}
+.ct__h{margin:0 0 7px;font:700 11px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.ct__list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ct__item{background:#FBFBF6;border:1px solid var(--hair);border-radius:9px;padding:8px 10px}
+.ct__name{margin:0;font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.ct__post{margin-left:6px;font-weight:500;color:var(--muted);font-size:11.5px}
+.ct__co{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.ct__row{display:flex;flex-wrap:wrap;gap:5px 12px;margin:6px 0 0}
+.ct__a{display:inline-flex;align-items:baseline;gap:4px;font-size:12.5px;color:var(--accent);
+  text-decoration:none;border-bottom:1px solid rgba(46,106,68,.3);padding-bottom:1px;word-break:break-all;min-height:24px;align-items:center}
+.ct__a:hover{border-bottom-color:var(--accent)}
+.ct__tel{font-variant-numeric:tabular-nums;white-space:nowrap;word-break:normal}
+.ct__tag{font-size:9.5px;color:var(--muted);font-style:normal}
+.ct__none{margin:0;font-size:11.5px;color:var(--muted)}
+.ct__warn{margin:0;font-size:11.5px;color:#8A2C1C}
+
+/* ---------- окно письма ---------- */
+.ml{position:fixed;inset:0;z-index:150;background:rgba(12,32,21,.55);display:flex;align-items:center;
+  justify-content:center;padding:16px;overflow:auto}
+.ml[hidden]{display:none}
+.ml__card{background:#fff;border-radius:16px;width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;
+  padding:18px 18px 16px;box-shadow:0 26px 70px rgba(6,20,12,.4)}
+.ml__h{margin:0 0 4px;font:600 18px/1.2 var(--display);letter-spacing:-.01em}
+.ml__to{margin:0 0 3px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.ml__to b{color:var(--ink);font-weight:600}
+.ml__deal{margin:0 0 12px;font-size:11.5px;color:var(--muted)}
+.ml__lbl{display:block;margin:0 0 10px;font:700 10.5px var(--body);letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted)}
+.ml__in,.ml__ta,.ml__sel{display:block;width:100%;margin-top:5px;border:1px solid var(--line);border-radius:9px;
+  background:#FBFCF8;font:16px/1.45 var(--body);color:var(--ink);padding:11px 12px;min-height:46px}
+.ml__ta{min-height:130px;resize:vertical}
+.ml__sel{font-size:16px}
+.ml__files{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.ml__files:empty{display:none}
+.ml__file{display:flex;align-items:center;gap:8px;background:var(--accent-soft);border-radius:8px;
+  padding:7px 9px;font-size:12px}
+.ml__file span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ml__file small{color:var(--muted);flex:none}
+.ml__file button{margin-left:auto;border:0;background:none;color:var(--muted);font-size:17px;cursor:pointer;
+  padding:0 4px;line-height:1}
+.ml__add{display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed var(--line);
+  border-radius:9px;padding:10px 12px;font:600 12.5px var(--body);color:var(--accent);cursor:pointer;
+  min-height:44px;margin:0 0 4px}
+.ml__add:hover{border-color:var(--accent);background:#FAFCF7}
+.ml__err{margin:10px 0 0;font-size:12px;color:#8A2C1C;background:#FBEDE9;border-radius:8px;
+  padding:8px 10px;line-height:1.4}
+.ml__err:empty{display:none}
+.ml__row{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.ml__send{flex:1 1 160px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  border-radius:10px;padding:12px;font:600 14px var(--body);cursor:pointer;min-height:48px}
+.ml__send[disabled]{opacity:.6;cursor:default}
+.ml__no{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:12px;
+  font:600 13.5px var(--body);cursor:pointer;min-height:48px}
+
 .synced{margin:0;padding:0 16px 10px;font-size:11px;color:var(--muted)}
 .more{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;background:#fff;border:0;
   border-top:1px solid var(--hair);padding:10px;font-size:12px;font-weight:600;color:var(--accent);
@@ -304,6 +360,11 @@ a.offer:hover{background:#FAFBF6}
 @media (max-width:720px){
   /* Телефон: сразу после прайса — «Кому предложить», объявления — в самом низу. */
   .panel--price{order:1} .panel--deals{order:2} .panel--offers{order:3}
+  /* Письмо на телефоне — на весь экран, поля не мельче 16px. */
+  .ml{padding:0;align-items:stretch}
+  .ml__card{width:100%;max-height:100%;border-radius:0;padding:16px 14px 18px}
+  .ml__h{font-size:17px}
+  .ml__in,.ml__ta,.ml__sel{font-size:16px}
 }
 @media (max-width:400px){
   .tick{padding:0 14px}
@@ -390,10 +451,33 @@ a.offer:hover{background:#FAFBF6}
   <span><b>Сделки — настоящие из Битрикса</b> (выгрузка 19.11.2026: 13 119 сделок). Товар и регион ищутся во всех полях сделки, в товарных позициях и заметках менеджеров, а не только в «Что используют?»). Один клиент — одна карточка, даже если сделок по товару было несколько.</span>
   <span><b>Доступ:</b> вход по рабочей почте из Битрикса. Анастасия Лесникова и Олеся Альмухаметова видят все сделки; остальные — всё, кроме сделок Насти.</span>
   <span><b>Синхрон с Битриксом:</b> «Взять в работу» меняет ответственного во всех сделках клиента и оставляет запись в сделке. Заметка из карточки уходит в таймлайн сделки; последние заметки витрина читает оттуда же. Ночью изменения из Битрикса подтягиваются обратно.</span>
+  <span><b>Контакты и письмо:</b> контакты сделки, звонок по номеру и письмо из карточки. Письмо уходит с вашего ящика через Битрикс и остаётся в истории сделки; заметка и письмо сразу видны в CRM.</span>
   <span><b>Правило 30 дней:</b> активного клиента забрать нельзя — клиента держит любое касание за последние 30 дней: звонок, письмо, задача, заметка или сделка.</span>
-  <span><b>Версия 1.5.2</b> · декабрь 2026.</span>
+  <span><b>Версия 1.5.3</b> · декабрь 2026.</span>
   <span><b>Объявления</b> — с площадки «Рынок АПК», сбор каждое утро 7:00–10:00 МСК. ЗОЛ/Фураж и Авито подключаются отдельно.</span>
 </footer>
+
+<div class="ml" id="mailModal" hidden>
+  <div class="ml__card" role="dialog" aria-modal="true" aria-labelledby="mailH">
+    <h2 class="ml__h" id="mailH">Письмо клиенту</h2>
+    <p class="ml__to" id="mailTo"></p>
+    <div class="ml__deal" id="mailDeal"></div>
+    <label class="ml__lbl" for="mailSubject">Тема
+      <input class="ml__in" id="mailSubject" type="text" maxlength="200" placeholder="Грейн Фудс" autocomplete="off">
+    </label>
+    <label class="ml__lbl" for="mailBody">Текст письма
+      <textarea class="ml__ta" id="mailBody" maxlength="8000" placeholder="Здравствуйте! …"></textarea>
+    </label>
+    <div class="ml__files" id="mailFiles"></div>
+    <div class="ml__add" id="mailAdd" role="button" tabindex="0">Прикрепить файл</div>
+    <input id="mailFile" type="file" multiple hidden>
+    <p class="ml__err" id="mailErr"></p>
+    <div class="ml__row">
+      <button class="ml__send" id="mailSend" type="button">Отправить</button>
+      <button class="ml__no" id="mailClose" type="button">Отмена</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -504,6 +588,7 @@ const API_ARGS = {
   api_autologin: ['email'],
   api_session: ['token'], api_logout: ['token'], api_data: ['token'], api_sync: ['token'],
   api_take: ['token', 'cid', 'crop'], api_notes: ['token', 'cid'],
+  api_contacts: ['token', 'cid'], api_mailResult: ['nonce'],
   api_comment: ['token', 'cid', 'text', 'dealId']
 };
 let jpSeq = 0;
@@ -1121,6 +1206,207 @@ function notesHtml(r){
   '</div>';
 }
 
+/* ---------------- контакты клиента и письмо ---------------- */
+const contactCache = {};       // cid -> ответ api_contacts
+let mailCtx = null;            // { cid, contact, email, dealId }
+let mailFiles = [];            // [{name, size, data}]
+const MAIL_MAX_FILE = 8 * 1024 * 1024;
+const MAIL_MAX_TOTAL = 12 * 1024 * 1024;
+
+function typeLabel(t){
+  const m = { WORK:'рабочий', PERSONAL:'личный', MOBILE:'мобильный', HOME:'домашний', OTHER:'другой' };
+  return m[String(t || '').toUpperCase()] || '';
+}
+
+function contactsHtml(r){
+  const cs = (r && r.contacts) || [];
+  if (!cs.length){
+    return '<div class="ct"><p class="ct__h">Контакты в сделках</p>' +
+      '<p class="ct__none">Контактов в сделках не найдено.</p></div>';
+  }
+  const items = cs.map(function(c, ci){
+    const mails = (c.emails || []).map(function(e, ei){
+      return '<a class="ct__a" href="#" data-mail="1" data-ci="' + ci + '" data-ei="' + ei + '" ' +
+        'title="Написать письмо">' + esc(e.value) +
+        (typeLabel(e.type) ? '<i class="ct__tag">' + typeLabel(e.type) + '</i>' : '') + '</a>';
+    }).join('');
+    const tels = (c.phones || []).map(function(p){
+      return '<a class="ct__a ct__tel" href="' + esc(p.tel) + '" title="Позвонить">' + esc(p.value) + '</a>';
+    }).join('');
+    return '<li class="ct__item">' +
+      '<p class="ct__name">' + esc(c.name) +
+        (c.post ? '<span class="ct__post">' + esc(c.post) + '</span>' : '') + '</p>' +
+      (c.company ? '<p class="ct__co">' + esc(c.company) + '</p>' : '') +
+      (mails ? '<p class="ct__row">' + mails + '</p>' : '') +
+      (tels ? '<p class="ct__row">' + tels + '</p>' : '') +
+    '</li>';
+  }).join('');
+  return '<div class="ct"><p class="ct__h">Контакты в сделках</p>' +
+    '<ul class="ct__list">' + items + '</ul></div>';
+}
+
+function mailNonce(){
+  return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+/* Отправка письма: внутри Apps Script — напрямую, на внешней странице — POST-ом
+   (base64 вложений не влезает в JSONP-ссылку), ответ забираем по ключу. */
+async function sendMail(p){
+  if (window.google && google.script && google.script.run){
+    return srv('api_mail', token, p.contactId, p.dealId, p.email, p.subject, p.text, p.files || []);
+  }
+  const url = (typeof API_URL === 'string') ? API_URL : '';
+  if (!url) throw new Error('нет адреса сервера');
+  const nonce = mailNonce();
+  try {
+    await fetch(url, {
+      method: 'POST', mode: 'no-cors', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify({
+        api: 'mail', nonce: nonce, token: token,
+        contactId: p.contactId, dealId: p.dealId, email: p.email,
+        subject: p.subject, text: p.text, files: p.files || []
+      })
+    });
+  } catch (e) { /* no-cors: сам ответ недоступен, результат читаем ниже */ }
+  for (let i = 0; i < 40; i++){
+    await new Promise(function(r){ setTimeout(r, 1500); });
+    let r = null;
+    try { r = await srv('api_mailResult', nonce); } catch (e) { r = null; }
+    if (r && (r.ok || r.error)) return r;
+  }
+  return { ok: false, error: 'Сервер не ответил — письмо, скорее всего, не ушло. Проверьте историю сделки в Битриксе.' };
+}
+
+function renderMailFiles(){
+  const host = document.getElementById('mailFiles');
+  host.innerHTML = mailFiles.map(function(f, i){
+    return '<div class="ml__file"><span>' + esc(f.name) + '</span>' +
+      '<small>' + fileSize(f.size) + '</small>' +
+      '<button type="button" data-rmfile="' + i + '" aria-label="Убрать файл">×</button></div>';
+  }).join('');
+}
+
+function fileSize(n){
+  if (n < 1024) return n + ' Б';
+  if (n < 1024 * 1024) return Math.round(n / 1024) + ' КБ';
+  return (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' МБ';
+}
+
+function readFileB64(file){
+  return new Promise(function(resolve, reject){
+    const fr = new FileReader();
+    fr.onload = function(){
+      const s = String(fr.result || '');
+      resolve(s.indexOf(',') >= 0 ? s.slice(s.indexOf(',') + 1) : s);
+    };
+    fr.onerror = function(){ reject(new Error('файл не прочитался')); };
+    fr.readAsDataURL(file);
+  });
+}
+
+async function addMailFiles(list){
+  const err = document.getElementById('mailErr');
+  err.textContent = '';
+  const arr = Array.prototype.slice.call(list || []);
+  for (let i = 0; i < arr.length; i++){
+    const f = arr[i];
+    if (!f) continue;
+    if (mailFiles.length >= 5){ err.textContent = 'Можно прикрепить не больше 5 файлов.'; break; }
+    if (f.size > MAIL_MAX_FILE){ err.textContent = 'Файл «' + f.name + '» больше 8 МБ — такой прикрепить нельзя.'; continue; }
+    const total = mailFiles.reduce(function(s, x){ return s + x.size; }, 0);
+    if (total + f.size > MAIL_MAX_TOTAL){ err.textContent = 'Файлы вместе больше 12 МБ — прикрепите меньше.'; break; }
+    try {
+      const data = await readFileB64(f);
+      mailFiles.push({ name: f.name, size: f.size, data: data });
+    } catch (e) {
+      err.textContent = 'Файл «' + f.name + '» не прочитался — прикрепите его заново.';
+    }
+  }
+  renderMailFiles();
+}
+
+function openMail(li, ci, ei){
+  const cid = li.dataset.cid;
+  const r = contactCache[cid];
+  if (!r) return;
+  const c = (r.contacts || [])[ci];
+  const email = c && (c.emails || [])[ei];
+  if (!c || !email) return;
+  const deals = r.deals || [];
+  mailCtx = {
+    cid: cid, contact: c, email: email.value,
+    dealId: deals.length ? String(deals[0].id) : ''
+  };
+  mailFiles = [];
+  document.getElementById('mailTo').innerHTML =
+    'Кому: <b>' + esc(c.name) + '</b> · ' + esc(email.value);
+  const host = document.getElementById('mailDeal');
+  if (deals.length > 1){
+    host.innerHTML = 'Запишется в сделку: <select class="ml__sel" id="mailDealSel">' +
+      deals.map(function(d, i){
+        return '<option value="' + esc(d.id) + '"' + (i === 0 ? ' selected' : '') + '>№' +
+          esc(d.id) + ' · ' + esc(d.title || 'без названия') + '</option>';
+      }).join('') + '</select>';
+  } else if (deals.length === 1){
+    host.textContent = 'Письмо запишется в сделку №' + deals[0].id + ' — оно появится в её истории в Битриксе.';
+  } else {
+    host.textContent = 'В Битриксе у клиента нет открытой сделки — письмо запишется в карточку контакта.';
+  }
+  document.getElementById('mailSubject').value = '';
+  document.getElementById('mailBody').value = '';
+  document.getElementById('mailErr').textContent = '';
+  document.getElementById('mailFile').value = '';
+  renderMailFiles();
+  const btn = document.getElementById('mailSend');
+  btn.disabled = false; btn.textContent = 'Отправить';
+  document.getElementById('mailModal').hidden = false;
+  setTimeout(function(){
+    const ta = document.getElementById('mailBody');
+    if (ta && window.matchMedia('(min-width:721px)').matches) ta.focus();
+  }, 30);
+}
+
+function closeMail(){
+  document.getElementById('mailModal').hidden = true;
+  mailCtx = null; mailFiles = [];
+}
+
+async function sendMailNow(){
+  if (!mailCtx) return;
+  const btn = document.getElementById('mailSend');
+  const err = document.getElementById('mailErr');
+  const body = (document.getElementById('mailBody').value || '').trim();
+  const subject = (document.getElementById('mailSubject').value || '').trim();
+  const sel = document.getElementById('mailDealSel');
+  if (body.length < 1){
+    err.textContent = 'Напишите текст письма.';
+    document.getElementById('mailBody').focus();
+    return;
+  }
+  btn.disabled = true; btn.textContent = 'Отправляю…'; err.textContent = '';
+  try {
+    const r = await sendMail({
+      contactId: mailCtx.contact.id,
+      dealId: sel ? sel.value : mailCtx.dealId,
+      email: mailCtx.email,
+      subject: subject,
+      text: body,
+      files: mailFiles.map(function(f){ return { name: f.name, data: f.data }; })
+    });
+    if (!r || !r.ok){
+      err.textContent = (r && r.error) || 'Письмо не ушло. Попробуйте ещё раз.';
+      btn.disabled = false; btn.textContent = 'Отправить';
+      return;
+    }
+    closeMail();
+    toast('Письмо отправлено' + (r.dealId ? ' и записано в сделку №' + r.dealId : '') + '.');
+  } catch (e) {
+    err.textContent = 'Связь с сервером пропала — письмо не отправлено.';
+    btn.disabled = false; btn.textContent = 'Отправить';
+  }
+}
+
 async function toggleNotes(btn){
   const li = btn.closest('.deal');
   const panel = li.querySelector('.deal__panel');
@@ -1130,18 +1416,38 @@ async function toggleNotes(btn){
   }
   panel.hidden = false; panel.dataset.loaded = '';
   btn.textContent = 'Скрыть';
-  panel.innerHTML = '<p class="notes__wait">Читаю заметки из Битрикса…</p>';
-  try {
-    const r = await srv('api_notes', token, li.dataset.cid);
-    if (!r || !r.ok){
-      panel.innerHTML = '<p class="notes__err">' + esc((r && r.error) || 'Не удалось прочитать заметки.') + '</p>';
-      return;
-    }
-    panel.innerHTML = notesHtml(r);
-    panel.dataset.loaded = '1';
-  } catch (err){
-    panel.innerHTML = '<p class="notes__err">Не удалось прочитать заметки — связь с сервером пропала.</p>';
+  panel.innerHTML = '<p class="notes__wait">Читаю контакты и заметки из Битрикса…</p>';
+  const cid = li.dataset.cid;
+  if (!cid){
+    panel.innerHTML = '<p class="notes__err">У карточки нет привязки к клиенту в Битриксе. Обновите страницу.</p>';
+    return;
   }
+  let rc = null, rn = null;
+  try {
+    const both = await Promise.all([
+      srv('api_contacts', token, cid).catch(function(){ return { ok:false, error:'Не удалось прочитать контакты — связь с сервером пропала.' }; }),
+      srv('api_notes', token, cid).catch(function(){ return { ok:false, error:'Не удалось прочитать заметки — связь с сервером пропала.' }; })
+    ]);
+    rc = both[0]; rn = both[1];
+  } catch (err){
+    panel.innerHTML = '<p class="notes__err">Не удалось прочитать данные клиента — связь с сервером пропала.</p>';
+    return;
+  }
+  let html = '';
+  if (rc && rc.ok){
+    contactCache[cid] = rc;
+    html += contactsHtml(rc);
+  } else {
+    html += '<div class="ct"><p class="ct__h">Контакты в сделках</p>' +
+      '<p class="ct__warn">' + esc((rc && rc.error) || 'Не удалось прочитать контакты.') + '</p></div>';
+  }
+  if (rn && rn.ok){
+    html += notesHtml(rn);
+  } else {
+    html += '<p class="notes__err">' + esc((rn && rn.error) || 'Не удалось прочитать заметки.') + '</p>';
+  }
+  panel.innerHTML = html;
+  panel.dataset.loaded = '1';
 }
 
 async function sendComment(btn){
@@ -1195,6 +1501,41 @@ document.addEventListener('click', e => {
   if (nb){ toggleNotes(nb); return; }
   const snd = e.target.closest('[data-send]');
   if (snd){ sendComment(snd); return; }
+  const ml = e.target.closest('[data-mail]');
+  if (ml){
+    e.preventDefault();
+    const card = ml.closest('.deal');
+    if (card) openMail(card, Number(ml.dataset.ci), Number(ml.dataset.ei));
+    return;
+  }
+});
+
+/* ---- окно письма ---- */
+const mailModal = document.getElementById('mailModal');
+document.getElementById('mailAdd').addEventListener('click', function(){
+  document.getElementById('mailFile').click();
+});
+document.getElementById('mailAdd').addEventListener('keydown', function(e){
+  if (e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    document.getElementById('mailFile').click();
+  }
+});
+document.getElementById('mailFile').addEventListener('change', function(e){
+  addMailFiles(e.target.files);
+  e.target.value = '';
+});
+document.getElementById('mailFiles').addEventListener('click', function(e){
+  const b = e.target.closest('[data-rmfile]');
+  if (!b) return;
+  mailFiles.splice(Number(b.dataset.rmfile), 1);
+  renderMailFiles();
+});
+document.getElementById('mailSend').addEventListener('click', sendMailNow);
+document.getElementById('mailClose').addEventListener('click', closeMail);
+mailModal.addEventListener('click', function(e){ if (e.target === mailModal) closeMail(); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !mailModal.hidden) closeMail();
 });
 
 document.getElementById('priceMore').addEventListener('click', () => {
